@@ -1,0 +1,12 @@
+{
+  "name": "bushido-labs-contracts",
+  "private": true,
+  "scripts": {
+    "lint": "solhint VirtueAuditRegistry.sol 'contracts/**/*.sol' 'script/**/*.sol'",
+    "test": "forge test"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "solhint": "5.2.0"
+  }
+}
