@@ -1,7 +1,7 @@
-const CHAINS = {
-  "0x14a34": { name: "Base Sepolia", rpc: "https://sepolia.base.org", explorer: "https://sepolia.basescan.org" },
-  "0x2105": { name: "Base", rpc: "https://mainnet.base.org", explorer: "https://basescan.org" },
-};
+const chainId = "0x2105"; // Base mainnet
+const name = "Base";
+const rpc = "https://mainnet.base.org";
+const explorer = "https://basescan.org";
 const $ = (id) => document.getElementById(id);
 const wallet = (method, params = []) => window.ethereum.request({ method, params });
 
@@ -14,8 +14,7 @@ function status(text, href) {
   }
 }
 
-async function useChain(chainId) {
-  const { name, rpc, explorer } = CHAINS[chainId];
+async function useChain() {
   try {
     await wallet("wallet_switchEthereumChain", [{ chainId }]);
   } catch (e) {
@@ -30,13 +29,11 @@ async function useChain(chainId) {
 
 async function deploy(d) {
   if (!window.ethereum) throw new Error("No wallet found. Open this page in a browser with a wallet extension, or in your wallet app's browser.");
-  const chainId = $("chain").value;
-  const { name, explorer } = CHAINS[chainId];
   const tokenUrl = `${explorer}/token/${d.address}`;
 
   status("Waiting for your wallet…");
   const [from] = await wallet("eth_requestAccounts");
-  await useChain(chainId);
+  await useChain();
 
   const deployed = async () => (await wallet("eth_getCode", [d.address, "latest"])) !== "0x";
   if (await deployed()) return status(`SEVENV is already deployed on ${name}.`, tokenUrl);
