@@ -1,0 +1,24 @@
+# Used for fuzzing only. Keep the compiler values equal to compiler-settings.json.
+[profile.default]
+src = "src"
+test = "test"
+out = "build/forge"
+cache_path = "build/forge-cache"
+libs = ["node_modules"]
+auto_detect_remappings = false
+remappings = ["@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/"]
+solc = "0.8.30"
+evm_version = "prague"
+optimizer = true
+optimizer_runs = 50_000_000
+bytecode_hash = "none"
+via_ir = false
+
+[fuzz]
+runs = 50_000
+
+# 500 random sequences of 100 calls = 50,000 calls
+[invariant]
+runs = 500
+depth = 100
+fail_on_revert = true

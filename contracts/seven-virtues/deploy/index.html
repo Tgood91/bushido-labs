@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Deploy Seven Virtues (SEVENV)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #14110f; color: #f1e9dc; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { font: 600 2rem/1.2 Georgia, serif; margin: 0 0 .5rem; }
+  p { color: #c9bfae; }
+  dl { display: grid; grid-template-columns: 7rem 1fr; gap: .6rem 1rem; margin: 2rem 0; padding: 1.25rem 0; border-block: 1px solid #3a322b; }
+  dt { color: #a3988a; } dd { margin: 0; overflow-wrap: anywhere; }
+  code { font: 14px ui-monospace, monospace; }
+  label { display: block; margin-bottom: .4rem; }
+  select, button { width: 100%; box-sizing: border-box; min-height: 48px; font: inherit; border-radius: 6px; }
+  select { background: #211c18; color: inherit; border: 1px solid #55493e; padding: 0 .75rem; margin-bottom: 1rem; }
+  button { background: #c8402f; color: #fff; border: 0; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  :focus-visible { outline: 3px solid #f0b75a; outline-offset: 2px; }
+  #status { min-height: 3rem; overflow-wrap: anywhere; } a { color: #f0b75a; }
+</style>
+<main>
+  <h1>Seven Virtues</h1>
+  <p>Deploys the SEVENV token. Nothing happens until you confirm the transaction in your wallet. This page never asks for a private key or recovery phrase.</p>
+  <dl>
+    <dt>Supply</dt><dd>7,777,111 SEVENV, fixed</dd>
+    <dt>Sent to</dt><dd><code id="recipient"></code></dd>
+    <dt>Address</dt><dd><code id="address"></code></dd>
+    <dt>Factory</dt><dd><code id="factory"></code></dd>
+    <dt>Cost</dt><dd>Network gas only</dd>
+  </dl>
+  <label for="chain">Network</label>
+  <select id="chain">
+    <option value="0x14a34">Base Sepolia (free test run)</option>
+    <option value="0x2105">Base mainnet (real and permanent)</option>
+  </select>
+  <button id="go">Connect wallet and deploy</button>
+  <p id="status" role="status"></p>
+</main>
+<script src="app.js"></script>
+</html>
