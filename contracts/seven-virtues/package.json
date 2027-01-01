@@ -1,0 +1,19 @@
+{
+  "name": "seven-virtues-token",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/*.test.mjs",
+    "test:fuzz": "node node_modules/@foundry-rs/forge/bin.mjs test",
+    "deployment": "node scripts/deployment.mjs"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "@foundry-rs/forge": "1.7.1",
+    "@openzeppelin/contracts": "5.4.0",
+    "solc": "0.8.30",
+    "viem": "2.53.1"
+  }
+}

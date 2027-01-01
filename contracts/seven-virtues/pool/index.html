@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Create the SEVENV / DRB pool</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #14110f; color: #f1e9dc; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { font: 600 2rem/1.2 Georgia, serif; margin: 0 0 .5rem; }
+  p { color: #c9bfae; }
+  dl { display: grid; grid-template-columns: 7rem 1fr; gap: .6rem 1rem; margin: 2rem 0; padding: 1.25rem 0; border-block: 1px solid #3a322b; }
+  dt { color: #a3988a; } dd { margin: 0; overflow-wrap: anywhere; }
+  code { font: 14px ui-monospace, monospace; }
+  button { width: 100%; min-height: 48px; font: inherit; border-radius: 6px; background: #c8402f; color: #fff; border: 0; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  :focus-visible { outline: 3px solid #f0b75a; outline-offset: 2px; }
+  #status { min-height: 3rem; overflow-wrap: anywhere; } a { color: #f0b75a; }
+</style>
+<main>
+  <h1>SEVENV / DRB pool</h1>
+  <p>Creates your Uniswap v3 pool with the price already set. Your wallet will ask up to three times: approve SEVENV, approve DRB, then create the pool. This page never asks for a private key or recovery phrase.</p>
+  <dl>
+    <dt>Network</dt><dd>Base mainnet</dd>
+    <dt>Wallet</dt><dd><code id="owner"></code></dd>
+    <dt>SEVENV</dt><dd id="sevenv">5,443,977.7 (70% of supply)</dd>
+    <dt>DRB</dt><dd id="drb">All the DRB in your wallet</dd>
+    <dt>Price</dt><dd id="price">Shown after you connect</dd>
+    <dt>Pool</dt><dd>Uniswap v3, 0.01% fee, full range</dd>
+  </dl>
+  <button id="go">Connect wallet</button>
+  <p id="status" role="status"></p>
+</main>
+<script src="app.js"></script>
+</html>
